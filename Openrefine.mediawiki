@@ -320,7 +320,7 @@ A collection of random thoughts and tricks for Openrefine.
 
 ===Combine the values of different cells===
 
-Use '''Edit cells -> Transform''' or '''Edit column -> Add column based on this column''' to combine values from several cells into one. For example creating a date based on separate values from three cells (imonth, iday, iyear) can be done as follows. The key is how to reference a cell, i.e., cells["<cell label>"].value.
+Use '''Edit cells -> Transform''' or '''Edit column -> Add column based on this column''' to combine values from several cells into one. For example creating a date based on separate values from three cells (imonth, iday, iyear) can be done as follows. The key is how to reference a cell, i.e., <pre>cells["<cell label>"].value</pre>.
 
 <pre>
 cells["imonth"].value + "." + cells["iday"].value + "." + cells["iyear"].value
