@@ -7,7 +7,7 @@ The following tutorial addresses some more advanced Openrefine topics and should
 
 =Data=
 * [https://github.com/gmuggs/teaching/raw/master/files/data/UniversityData.zip University data file] - used in the main part of tutorial below.
-* [https://github.com/gmuggs/teaching/raw/master/files/data/migrantfiles.csv Migrantfiles data] - a dataset on migrant deaths compiled by [http://www.themigrantsfiles.com/#/counting-the-dead Migrantfiles] journalism initiative. The Google spreadsheet can be found [https://docs.google.com/spreadsheets/d/1YNqIzyQfEn4i_be2GGWESnG2Q80E_fLASffsXdCOftI/edit?usp=sharing here]
+* [https://github.com/gmuggs/teaching/raw/master/files/data/migrantfiles.zip Migrantfiles data] - a dataset on migrant deaths compiled by [http://www.themigrantsfiles.com/#/counting-the-dead Migrantfiles] journalism initiative. The Google spreadsheet can be found [https://docs.google.com/spreadsheets/d/1YNqIzyQfEn4i_be2GGWESnG2Q80E_fLASffsXdCOftI/edit?usp=sharing here]
 
 =Overview=
 
