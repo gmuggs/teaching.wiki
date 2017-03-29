@@ -310,6 +310,22 @@ The data can be exported to formats such as Excel.  If you read this into tools 
 
 [[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ExportToExcel.png|800px]]
 
+==Tricks, Misc==
+
+A collection of random thoughts and tricks for Openrefine.
+
+===Creating an empty column===
+
+'''Edit column -> Add column based on this column''' -> leave value field blank. This creates an empty column. To change the values of a column use '''Edit cells -> Transform'''.
+
+===Combine the values of different cells===
+
+Use '''Edit cells -> Transform''' or '''Edit column -> Add column based on this column''' to combine values from several cells into one. For example creating a date based on separate values from three cells (imonth, iday, iyear) can be done as follows. The key is how to reference a cell, i.e., cells["<cell label>"].value.
+
+<pre>
+cells["imonth"].value + "." + cells["iday"].value + "." + cells["iyear"].value
+</pre>
+
 =Original Data Source=
 
 To learn more about how the data was retrieved and how to write your own queries, refer to the tutorials listed on [[Using_SPARQL_with_Enipedia#Resources|Using SPARQL with Enipedia]].
