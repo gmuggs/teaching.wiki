@@ -338,6 +338,13 @@ Use '''Edit cells -> Transform''' or '''Edit column -> Add column based on this 
 cells["imonth"].value + "." + cells["iday"].value + "." + cells["iyear"].value
 </pre>
 
+Another example from class
+
+<pre>
+substring(value, 0, 4) + '-' + substring(value, 4, 6)+'-'+ substring(cells["BEGIN_DAY"].value, 0,2)
+substring(value, 0, 4) + '-' + substring(value, 4, 6)+'-'+ cells["BEGIN_DAY"].value
+</pre>
+
 =Original Data Source=
 
 To learn more about how the data was retrieved and how to write your own queries, refer to the tutorials listed on [[Using_SPARQL_with_Enipedia#Resources|Using SPARQL with Enipedia]].
