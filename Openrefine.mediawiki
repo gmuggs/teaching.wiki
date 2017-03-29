@@ -36,20 +36,20 @@ Once you download OpenRefine, you need to unzip it.  After this, follow the inst
 Click on "Create Project", then "Choose Files".  
 Select the file from your computer (universityData.csv), then click on "Next"
 
-[[File:GoogleRefine LoadFile.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_AddColumnByFetchingURLs.png]]
 
 The data should be read in OK, so you can go ahead and click on Create Project. Note: Remember to check that the box, "Parse cell text into numbers, dates, etc", is ticked!
 
-[[File:GoogleRefine CreateProject.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_CreateProject.png|800px]]
 
 ==Clean up country names==
 The data contains variants of the names for several countries.  To fix this, use '''Edit cells->Cluster and edit''' on the country column.
 
-[[File:GoogleRefine ClusterAndEdit.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ClusterAndEdit.png|800px]]
 
 We already see an issue here where there is both the full name of a country (United States) and its abbreviation (US).  To fix this, we can just copy/paste "United States" as the new cell value.
 
-[[File:GoogleRefine ClusterAndEdit2.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ClusterAndEdit2.png|800px]]
 
 It's not just the US that has different names specified for it.  By using the different string comparison algorithms (choose a different method and/or keying function), you can find issues with other countries as well.
 
@@ -58,15 +58,15 @@ We need to clean the data for the number of students.  Not all of the values are
 
 To figure out which entries need to be fixed, we need to use a Numeric facet:
 
-[[File:GoogleRefine CreateNumericFacet.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_CreateNumericFacet.png|800px]]
 
 This shows us a histogram of the values, and also lists the number of entries per type (numeric, non-numeric, blank, error, etc).  Make sure that only the non-numeric rows are selected:
 
-[[File:GoogleRefine SelectNonNumericValuesFromNumericFacet.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_SelectNonNumericValuesFromNumericFacet.png|800px]]
 
 We can see some problems already, as some cells have "+" and "~" in them.  To fix this, we need to do '''Edit cells -> Transform'''
 
-[[File:GoogleRefine TransformCells.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_TransformCells.png|800px]]
 
 This allows us to now type in commands that can replace sequences of characters:
 
@@ -81,7 +81,7 @@ Also, if you see entries with strange symbols like "Lumi%C3%A8re University Lyon
 value.unescape('url')
 </pre>
 
-[[File:GoogleRefine TextTransform.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_TextTransform.png]]
 
 In doing this, you're actually using bits of a programming language.  A lot of advanced features are available (not covered in this tutorial), and if you want to understand this further, you can refer to the [http://code.google.com/p/google-refine/wiki/DocumentationForUsers#Reference Google Refine Expression Language (GREL) reference]
 
@@ -93,7 +93,7 @@ value.replace("~", "").replace(",","")
 
 In order to update the selection of non-numeric values, it's sometimes necessary to convert the values of the columns to numbers - '''Edit cells -> Common transforms -> To number'''.  Once you do this, you should see that there are fewer non-numeric values.
 
-[[File:GoogleRefine ConvertToNumber.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ConvertToNumber.png|800px]]
 
 More issues can be cleaned up via:
 
@@ -103,7 +103,7 @@ value.replace(" total", "").replace(" -", "")
 
 You can continue cleaning up the data, but for this exercise we will move on and remove all the rows that do not have numeric values for the number of students.  To do this, use a numeric facet again on numStudents to select only the non-numeric and blank values.  Then do '''All -> Edit rows -> Remove all matching rows'''
 
-[[File:GoogleRefine RemoveAllMatchingRows.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_RemoveAllMatchingRows.png]]
 
 ==Clean up values for the endowment==
 It's possible to have multiple facets in use at once.  When you do this, each additional facet makes a sub-selection of the data selected by the previous facet.  If you find that the number of rows you have selected and are working with is smaller than expected, then check to see if you still have facets in use which are not needed any more.
@@ -112,7 +112,7 @@ First remove the numeric facet for numStudents and create a new numeric facet fo
 
 Already we see issues like "US$1.3 billion" and "US $186 million"
 
-[[File:GoogleRefine EndowmentColumnMess.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_EndowmentColumnMess.png|800px]]
 
 Assuming that everything is in $ (a somewhat bogus assumption), we can clean up the data similarly to how we did it before.  Click on the endowment column -> '''Edit cells -> Transform'''
 
@@ -122,7 +122,7 @@ value.replace("US $","").replace("US$", "")
 
 Both "million" and "Million" are in the values, so it's useful to convert all the values to lowercase instead of cleaning this up twice.
 
-[[File:GoogleRefine ConvertToLowerCase.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ConvertToLowerCase.png|800px]]
 
 Click on the endowment column again, and create a custom text facet to locate all the rows with the word "million" in them: '''Facet -> Custom text facet'''
 <pre>
@@ -142,7 +142,7 @@ After most of this has been cleaned up, select the non-numeric values, and delet
 ==Finding issues in other columns==
 OpenRefine has plenty of features that can help clean up the other columns as well.  For example, if you do a text facet on the column with country names, you will find issues such as entries for both "England" and "England, UK", along with entries for Canada that contains parts of the university address.
 
-[[File:GoogleRefine TextFacet.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_TextFacet.png]]
 
 ==Cleaning up dates==
 The dates are a mess as well, but there's a few techniques that can be used to help clean them up.  
@@ -153,7 +153,7 @@ If only a year is listed, then the date created will use January 1st as the mont
 
 To further clean up the dates, we need to use '''Facet -> Timeline facet''' and select only "Non-Time" values.  This shows us that we have a bit of a tricky situation as years are mixed in with text such as "Established 1985".  We need some way to  recognize a sequence of four numbers in a section of text and extract only the numbers.  To do this, we need to use [http://code.google.com/p/google-refine/wiki/UnderstandingRegularExpressions regular expressions].  This is a very powerful technique that allows you to specify very complex patterns that you wish to match.  For this tutorial, you don't need to know how to write regular expressions, but you should at least know that they exist, and that they can be used to help you with seemingly impossible tasks. 
 
-[[File:Xkcd regular expressions.png|frame|left|link=http://xkcd.com/208/|''Regular Expressions''.  Source:[http://xkcd.com/208/ XKCD], [http://creativecommons.org/licenses/by-nc/2.5/ CC BY-NC 2.5] license.]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/Xkcd_regular_expressions.png|frame|left|link=http://xkcd.com/208/|''Regular Expressions''.  Source:[http://xkcd.com/208/ XKCD], [http://creativecommons.org/licenses/by-nc/2.5/ CC BY-NC 2.5] license.]]
 
 <br style="clear: both" />
 
@@ -163,7 +163,7 @@ We now want to do '''Edit cells -> Transform''', and use the code below.  The ".
 value.match(/.*(\d{4}).*/)[0]
 </pre>
 
-[[File:GoogleRefine CleanUpDates.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_CleanUpDates.png]]
 
 We can now convert these extracted values to dates - '''Edit cells -> Common transformations -> To date'''.  At this point, we've done almost everything we can to track down usable dates, and we now want to just extract the years.  To do this, we want to '''Edit cells -> Transform''' with the code below:
 
@@ -195,13 +195,13 @@ There's a lot of (nearly) duplicate rows in the data.  Why this happens is a bit
 
 To do this (based on documentation [http://googlerefine.blogspot.nl/2011/08/remove-duplicate.html here]), click on the column with the university names, and then click on "Sort".  Once you do this, you will notice that there is a new "Sort" menu at the top.  Click on this and select "Reorder rows permanently".  This may take a while as it renumbers the rows in which the entries appear.
 
-[[File:GoogleRefine ReorderRowsPermanently.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ReorderRowsPermanently.png|800px]]
 
 Then on the column with university names, '''Edit cells -> Blank down'''
 
 Then on the same column, '''Facet -> Customized facets -> Facet by blank'''
 
-[[File:GoogleRefine FacetByBlank.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_FacetByBlank.png|800px]]
 
 Now we want to remove all the blank rows, so select true, then on the "All" column on the left, Edit rows -> Remove all matching rows, like you have done when working with the numStudents and endowment columns.
 
@@ -210,15 +210,15 @@ Once you remove all the facets, and you now have a (mostly) cleaned data set.
 ==Exploring the data with scatter plots==
 Click on the "endowment" column, '''Facet -> Scatterplot facet'''.  
 
-[[File:GoogleRefine CreateScatterplotFacet.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_CreateScatterplotFacet.png|800px]]
 
 This shows the relationships between all of the numeric values in each of the columns.  Click on "log" to get a better view.
 
-[[File:GoogleRefine ScatterplotFacet.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ScatterplotFacet.png|800px]]
 
 Click on the plot for endowment vs. numStudents.  You can now drag select a portion of the plot, and then see the rows corresponding to that selection.
 
-[[File:GoogleRefine SelectFromScatterplotFacet.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_SelectFromScatterplotFacet.png|800px]]
 
 ==Geocoding names and addresses==
 This next part shows (based on documentation [http://code.google.com/p/google-refine/source/browse/wiki/Geocoding.wiki?r=1342 here]) how to go from a description of a place (i.e. the name of a university) to values for its (likely) geographic coordinates.  Behind the scenes, this uses Google Maps to figure out what is the most likely location you are asking for.  
@@ -227,22 +227,22 @@ To learn how to do this, you don't need to do process the whole data set.  This 
 
 An easy way to get a limited set of rows is by using a numeric log facet of the number of students, so use '''Facet -> Customized facets -> Numeric log facet'''
 
-[[File:GoogleRefine NumericLogFacet.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_NumericLogFacet.png]]
 
 Use this facet to make a selection of around ten rows, and then check the '''matching rows''' number to verify that you have a reasonable selection size:
 
-[[File:GoogleRefine NumberOfMatchingRows.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_NumberOfMatchingRows.png]]
 
 Now the fun begins and we want to do '''Edit column -> Add column by fetching URLs'''.  In other words, the values of the cells in the new column are based on data that is retrieved from the Internet.
 
-[[File:GoogleRefine AddColumnByFetchingURLs.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_AddColumnByFetchingURLs.png]]
 
 Enter in the expression below, and you should see a list of URLs with the names of the universities at the end of the URLs.  Specify a new column name such as "geocodingResponse", and set the throttle delay to around 500 milliseconds.
 <pre>
 "http://maps.google.com/maps/api/geocode/json?sensor=false&address=" + escape(value, "url")
 </pre>
 
-[[File:GoogleRefine FetchURLsExpression.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_FetchURLsExpression.png]]
 
 You should get a bunch of data back.  To convert this into a more readable format, you need to click on the geocodingResponse column, and then on '''Edit column -> Add column based on this column'''.  Enter in the expression below
 
@@ -250,15 +250,51 @@ You should get a bunch of data back.  To convert this into a more readable forma
 with(value.parseJson().results[0].geometry.location, pair, pair.lat +", " + pair.lng)
 </pre>
 
-[[File:GoogleRefine CleanUpGeocodingResponse.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_CleanUpGeocodingResponse.png]]
 
 Now you have a single column with coordinates.  You can split this into columns for latitude and longitude by selecting '''Edit Column -> Split into several columns''' and specifying a separator of ",".  These columns can then be renamed using '''Edit Column -> Rename this column'''.
+
+=== Alternative Geocoding Service ===
+
+We set up our own geocoding service at http://photon.apps.eigenmaps.com. This service does not have any limits. 
+
+To improve the result quality of this alternative geocoder, add the country information to the university name. For example, "Lund University" becomes "Lund University, Sweden". To do this, create a new column '''Edit column -> Add column based on this column''', name it name+country and use the following expression
+
+<pre>
+value + ", " + cells["country"].value
+</pre>
+
+Adding the country name to the university label gives the geocoder more context and improves the result.  
+
+Using this new column you can geocode it now following the approach as outlined above, i.e., '''Edit column -> Add column by fetching URLs'''. Enter in the expression below, and you should see a list of URLs with the names of the universities at the end of the URLs. 
+Specify a new column name such as "geocodingResponse", and set the throttle delay to around ''100 milliseconds'' (faster and works with our service).
+
+<pre>
+'http://photon.apps.eigenmaps.com/api?limit=1&q=' + escape(value, 'url')
+</pre>
+
+To extract the coordinates and populate a new column use the following javascript statement:
+
+<pre>
+with(value.parseJson().features[0].geometry, pair, pair.coordinates[0] +", " + pair.coordinates[1])
+</pre>
+
+Your output for the university dataset should like as follows. The screenshot also shows the new name+country column used to geocode the universities. 
+
+[[https://github.com/gmuggs/teaching/raw/master/files/images/OpenRefine_GeocodingServices.png]]
+
+
+=== Reverse Geocoding ===
+Translates a coordinate to a toponym. In the of the migrantfiles, we can use it to translate the coordinates of an incident to the country it happened.
+In the following we create a new column called country_json.
+'http://photon.apps.eigenmaps.com/reverse?lat=' + escape(cells['latitude'].value, 'url') + '&lon=' + escape(cells['longitude'].value, 'url')
+The result that is stored in country_json looks like the following. We are interested in the country!
 
 ==Export Data==
 
 The data can be exported to formats such as Excel.  If you read this into tools such as SPSS and notice that the last column is missing, then open the file up in Excel, re-save it, and try to open it up again in SPSS.
 
-[[File:GoogleRefine ExportToExcel.png|800px]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_ExportToExcel.png|800px]]
 
 =Original Data Source=
 
@@ -283,33 +319,6 @@ select * where {
 	?x dbpprop:undergrad ?numUndergrad . 
 	OPTIONAL{?x dbpprop:students ?numStudents }. 
 } LIMIT 10000 OFFSET 0
-</pre>
-
-== More Data Sets - Is the 27 Club Real? ==
-Following the death of Amy Winehouse in 2011, the media declared that she was the latest member of the [http://en.wikipedia.org/wiki/27_Club 27 Club], which consists of musicians who died at the age of 27.  Commonly cited members of this club include Jim Morrison, Jimi Hendrix, Kurt Cobain, and Janis Joplin, which is hardly a representative sample (n=5) given the many thousands of musicians that are out there.  
-
-The spreadsheet [[File:Musicians.xlsx]] contains data sourced from Wikipedia about artists, their musical genres (one entry per row), and their birth and death dates.  Multiple columns exist for birth and death dates as this data is semi-structured on Wikipedia and different techniques are needed to find these values.
-
-The instructions in the tutorial above show step-by-step many types of functions that you will need to use when cleaning up the data.  The instructions below show several of the formulas that you may find useful.
-
-Create a new column named birthdate that uses the first value it encounters when scanning from birthdate1 to birthdate2 to birthdate3
-<pre>
-forNonBlank(cells.birthdate1.value, v1, v1, forNonBlank(cells.birthdate2.value, v2, v2, forNonBlank(cells.birthdate3.value, v3, v3, null)))
-</pre>
-
-create a new column named deathdate in the same fashion as with the birthdate column
-<pre>
-forNonBlank(cells.deathdate1.value, v1, v1, forNonBlank(cells.deathdate2.value, v2, v2, forNonBlank(cells.deathdate3.value, v3, v3, null)))
-</pre>
-
-Extract the year value for the birthdate and deathdate columns
-<pre>
-value.match(/.*(\d{4}).*/)[0]
-</pre>
-
-Create a new column showing the approximate age at which they died.
-<pre>
-cells.deathdate.value - cells.birthdate.value
 </pre>
 
 ==Additional Documentation==
