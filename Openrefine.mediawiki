@@ -254,7 +254,7 @@ with(value.parseJson().results[0].geometry.location, pair, pair.lat +", " + pair
 
 Now you have a single column with coordinates.  You can split this into columns for latitude and longitude by selecting '''Edit Column -> Split into several columns''' and specifying a separator of ",".  These columns can then be renamed using '''Edit Column -> Rename this column'''.
 
-=== Alternative Geocoding Service ===
+===Alternative Geocoding Service===
 
 We set up our own geocoding service at http://photon.apps.eigenmaps.com. This service does not have any limits. 
 
@@ -273,7 +273,7 @@ Specify a new column name such as "geocodingResponse", and set the throttle dela
 'http://photon.apps.eigenmaps.com/api?limit=1&q=' + escape(value, 'url')
 </pre>
 
-To extract the coordinates and populate a new column use the following javascript statement:
+To extract the coordinates and populate a new column use the following javascript statement with '''Edit column -> Add column by fetching URLs'''. In the screenshot below, the new column is named coords_photon. 
 
 <pre>
 with(value.parseJson().features[0].geometry, pair, pair.coordinates[0] +", " + pair.coordinates[1])
@@ -283,12 +283,24 @@ Your output for the university dataset should like as follows. The screenshot al
 
 [[https://github.com/gmuggs/teaching/raw/master/files/images/OpenRefine_GeocodingServices.png]]
 
+===Reverse Geocoding===
+Translates a coordinate to a toponym. In the Migrantfiles dataset all incidents have an attached coordinate but no actual country information. If we want to compile statistics with respect to countries, we have to reverse geocode the coordinates to countries. We can use the geocoding service to do this.
 
-=== Reverse Geocoding ===
-Translates a coordinate to a toponym. In the of the migrantfiles, we can use it to translate the coordinates of an incident to the country it happened.
-In the following we create a new column called country_json.
+Create a new column country_json using '''Edit column -> Add column by fetching URLs'''. You can either for example use the latitude as a basis. 
+
+<pre>
 'http://photon.apps.eigenmaps.com/reverse?lat=' + escape(cells['latitude'].value, 'url') + '&lon=' + escape(cells['longitude'].value, 'url')
-The result that is stored in country_json looks like the following. We are interested in the country!
+</pre>
+
+The result is stored in country_json and looks like the following. 
+
+[[https://github.com/gmuggs/teaching/raw/master/files/images/OpenRefine_ReverseGeocodingMigrantfiles.png]]
+
+From this JSON document we are only interested in the country label. To extract the country label and populate a new column use the following javascript statement with '''Edit column -> Add column by fetching URLs'''. In the screenshot below, the new column is named country. 
+
+<pre>
+with(cells["country_json"].value.parseJson().features[0].properties, pair, pair.country)
+</pre>
 
 ==Export Data==
 
