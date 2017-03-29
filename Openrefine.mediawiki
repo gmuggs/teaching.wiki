@@ -360,9 +360,6 @@ select * where {
 </pre>
 
 ==Additional Documentation==
-===David François Huynh===
 * [https://github.com/gmuggs/teaching/raw/master/files/docs/David_François_Huynh-Google_Refine-tutorial.pdf Google Refine Tutorial]
 * [http://arcadiafalcone.net/GoogleRefineCheatSheets.pdf GREL cheatsheet]
 * [http://www.padjo.org/tutorials/ Data Journalism tutorials] that also address [http://www.padjo.org/tutorials/open-refine/introduction-to-open-refine/ Openrefine] 
-
-[[Category:Documentation]]
