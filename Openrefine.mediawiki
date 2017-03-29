@@ -221,7 +221,7 @@ Click on the plot for endowment vs. numStudents.  You can now drag select a port
 [[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_SelectFromScatterplotFacet.png|800px]]
 
 ==Geocoding names and addresses==
-This next part shows (based on documentation [http://code.google.com/p/google-refine/source/browse/wiki/Geocoding.wiki?r=1342 here]) how to go from a description of a place (i.e. the name of a university) to values for its (likely) geographic coordinates.  Behind the scenes, this uses Google Maps to figure out what is the most likely location you are asking for.  
+This next part shows (based on documentation [https://github.com/OpenRefine/OpenRefine/wiki/Geocoding here]) how to go from a description of a place (i.e. the name of a university) to values for its (likely) geographic coordinates.  Behind the scenes, this uses Google Maps to figure out what is the most likely location you are asking for.  
 
 To learn how to do this, you don't need to do process the whole data set.  This can take a while, and Google limits you to 2000 requests per day.  It's better to just select around 10 rows and verify that it works.
 
@@ -353,7 +353,6 @@ select * where {
 
 ==Additional Documentation==
 ===David François Huynh===
-* [[:File:David François Huynh-Google Refine-tutorial.pdf|Google Refine Tutorial]]
-
+* [https://github.com/gmuggs/teaching/raw/master/files/docs/David_François_Huynh-Google_Refine-tutorial.pdf Google Refine Tutorial]
 
 [[Category:Documentation]]
