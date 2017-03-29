@@ -294,13 +294,15 @@ Create a new column country_json using '''Edit column -> Add column by fetching 
 
 The result is stored in country_json and looks like the following. 
 
-[[https://github.com/gmuggs/teaching/raw/master/files/images/OpenRefine_ReverseGeocodingMigrantfiles.png]]
+[[https://github.com/gmuggs/teaching/raw/master/files/images/country_json.png]]
 
 From this JSON document we are only interested in the country label. To extract the country label and populate a new column use the following javascript statement with '''Edit column -> Add column by fetching URLs'''. In the screenshot below, the new column is named country. 
 
 <pre>
 with(cells["country_json"].value.parseJson().features[0].properties, pair, pair.country)
 </pre>
+
+[[https://github.com/gmuggs/teaching/raw/master/files/images/OpenRefine_ReverseGeocodingMigrantfiles.png]]
 
 ==Export Data==
 
