@@ -14,7 +14,7 @@ The example used shows how we can use Wikipedia data to see if there is a relati
 
 Download OpenRefine from the download page. The google-refine window should be kept open, while working in your browser with google-refine.
 
-The data is sourced from a [[Google_Refine_Tutorial#Original_Data_Source|SPARQL query to DBpedia]] which extracts information about universities from Wikipedia infoboxes.  
+The data is sourced from a [http://enipedia.tudelft.nl/wiki/Google_Refine_Tutorial#Original_Data_Source SPARQL query to DBpedia] which extracts information about universities from Wikipedia infoboxes.  
 =What you can learn=
 '''The data contains quite a few issues, and this tutorial shows how to do things like:'''
 
