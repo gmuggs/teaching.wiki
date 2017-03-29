@@ -1,4 +1,12 @@
+=Introduction=
+
+The following tutorial addresses some more advanced Openrefine topics and should be seen complementary to the beginner tutorial at http://www.padjo.org/tutorials/. Please follow specifically the following two tutorials before attempting this one.
+* [http://www.padjo.org/tutorials/open-refine/introduction-to-open-refine/ Facets]
+* [http://www.padjo.org/tutorials/open-refine/clustering/ Clustering]
+* [ftp://ftp.fec.gov/FEC/Presidential_Map/2008/P00000001/P00000001-IA.zip Data download]
+
 =Overview=
+
 The original tutorial the following is based on can be found at http://is.gd/refine
 
 This is a tutorial on using OpenRefine (formerly Google Refine), and has been developed to teach students in a statistics class how this tool can be used to clean up data.
