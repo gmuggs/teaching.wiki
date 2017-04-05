@@ -1,6 +1,10 @@
-Collection of hopefully interesting topics around [Tableau](http://www.tableau.com).
+# Table of Contents  
+[Cole Related](#cole-nussbaumer-knaflic-related)  
+[Layouts and Visuals](#layout-and-visuals)
+[Data Manipulation](#data-manipulation)
+[Resource Links](#resources)
 
-**[Tableau Training videos](https://www.tableau.com/learn/training)**
+Collection of hopefully interesting topics around [Tableau](http://www.tableau.com).
 
 # Cole Nussbaumer-Knaflic related
 
@@ -126,6 +130,7 @@ The result is one big dataset…
 
 # Resources
 
+* [Tableau Training videos](https://www.tableau.com/learn/training)
 * [Spatial datasets for Tableau incl. Census data](https://tableaumapping.bi/category/usa/)
 * [Waterfall charts and other things](https://www.tutorialspoint.com/tableau/tableau_waterfall_charts.htm)
 * [Parameters](http://onlinehelp.tableau.com/current/pro/desktop/en-us/parameters.html)
