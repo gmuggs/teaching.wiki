@@ -36,4 +36,80 @@ Essentially, one extends the x-dimension of the chart as follows:
     * Calculated dimension: `If [Set 1] then [Offense] else "" end`
     * Drag new dimension onto label
 
+## Lines/Bands in chart
 
+[Tableau tutorial](https://www.tableau.com/learn/tutorials/on-demand/reference-lines)
+
+Charts can be augmented using lines and bands: **Analytics->Reference Line**
+
+![Lines, bands](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_lines.png)
+
+Drag icon onto chart, select the respective variable (vertical or horizontal line/band) and choose constant as Value. This allows you to position the line/band wherever you want in the chart. 
+
+## Dropdown Menus
+
+If you have a filter that is shown, you can change its visual appearance by clicking on the down triangle. You can use for example a dropdown menu instead of checkboxes. 
+
+![Dropdown menus](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_dropdown.png)
+
+## Line chart - detail and summary
+Given line charts with a details, i.e., number of crimes detailed by offense over time, it is sometimes interesting to show a total as well. 
+ 
+Check the following [article](http://kb.tableau.com/articles/howto/line-graph-with-line-for-total-sum-of-other-lines) on how to do that. Adapted to the DC crime map, it is done as follows.
+
+* Drag Reportdatetime to Columns
+* Right-click Reportdatetime in Columns and select Month (continuous).
+* Drag "Number of Records" to Rows
+* Drag "Number of Records" to Rows again
+* Right-click on the second SUM(Number of Records) measure on Rows and select **Dual Axis**. This creates a new axis on the right since we effectively merged two charts.
+* Right-click this new axis to the right of the view and select **Synchronize Axis**
+* Select SUM(Number of Records) (2) on the Marks card (there are two).
+* Drag Offense to Color
+* Adjust the labels as needed, i.e., you can use a string for the Total line rather than an attribute as in the case of the  lines showing specific "Offenses". 
+
+
+## Dashboard and layouts
+[Tableau tutorial](https://www.tableau.com/learn/tutorials/on-demand/dashboard-layouts-and-formatting)
+
+Floating layout vs. tiles layout
+
+Size: Fixed size vs. automatic.
+
+## Spatial data and joins
+Spatial data is a recent feature **introduced in Tableau 10.2**.
+
+[Tutorial 1](https://onlinehelp.tableau.com/current/pro/desktop/en-us/maps_shapefiles.html)
+[Tutorial 2](https://www.tableau.com/about/blog/2017/2/tackle-your-geospatial-analysis-ease-tableau-102-66018)
+
+### Specific example of joining census block group data with crime data
+
+For our DC crime data, we would like to combine it with census data to gain further insight.
+ 
+1. Get data from dc gis: 
+[Census Block Group data](http://opendata.dc.gov/datasets/census-block-groups-2010) + [description](http://opendata.dc.gov/datasets/census-block-groups-2010/data) of the data.
+
+2. Join crime data (which we have already in our Workbook) with newly downloaded census data. 
+The problem is that there are no matching attributes, so we have to calculate one when stating the join criterion:
+
+![Join](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_join.png)
+
+Crime blockid             |  Census block id (split into Tract + Blkgrp)
+:-------------------------:|:-------------------------:
+![Join](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_join_left.png)  |  ![Join](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_join_right.png)
+
+One big dataset…
+
+3) New worksheet - crime map
+* Drag geometry on map
+* Add geoid as detail
+* Drag number of records on color
+4) New worksheet - crimecapita map
+* New calculated field Crime-capita [Number of Records]/[P0010001]
+* Add filter for offense (dropdown)
+* Add min/max label to map
+
+- Background maps
+Mapbox 
+
+- Resources
+* census data for tableau - https://tableaumapping.bi/category/usa/
