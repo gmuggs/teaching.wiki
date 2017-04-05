@@ -1,4 +1,5 @@
 Collection of hopefully interesting topics around [Tableau](http://www.tableau.com).
+Most of the examples use the [DC Crime Data](http://opendata.dc.gov/datasets/crime-incidents-2016). A workbook with the data and examples can be found [here](https://github.com/gmuggs/teaching/blob/master/files/data/Crime%20in%20DC_map_v10.2.twbx).
 
 #### Table of Contents  
 [Cole Related](#cole-nussbaumer-knaflic-related)  
