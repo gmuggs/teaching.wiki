@@ -97,18 +97,24 @@ Crime blockid             |  Census block id (split into Tract + Blkgrp)
 :-------------------------:|:-------------------------:
 ![Join](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_join_left.png)  |  ![Join](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_join_right.png)
 
-One big dataset…
+The result is one big dataset…
 
-3) New worksheet - crime map
-* Drag geometry on map
+3. New worksheet - crime map
+
+* Drag geometry onto map
 * Add geoid as detail
-* Drag number of records on color
-4) New worksheet - crimecapita map
-* New calculated field Crime-capita [Number of Records]/[P0010001]
+* Drag "Number of Records" onto color
+
+4. New worksheet - crimecapita map
+
+* New calculated field "Crime-capita" as [Number of Records]/[P0010001]
 * Add filter for offense (dropdown)
+* Drag geometry onto map
+* Add geoid as detail
+* Drag "Number of Records" onto color
 * Add min/max label to map
 
-- Background maps
+## Background maps
 Mapbox 
 
 - Resources
