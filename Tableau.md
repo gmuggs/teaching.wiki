@@ -1,5 +1,7 @@
 Collection of hopefully interesting topics around [Tableau](http://www.tableau.com).
 
+**[Tableau Training videos](https://www.tableau.com/learn/training)**
+
 # Cole Nussbaumer-Knaflic related
 
 ## Grid lines 
@@ -52,7 +54,7 @@ If you have a filter that is shown, you can change its visual appearance by clic
 
 ![Dropdown menus](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_dropdown.png)
 
-## Line chart - detail and summary
+## Line chart - detail and total in one chart
 Given line charts with a details, i.e., number of crimes detailed by offense over time, it is sometimes interesting to show a total as well. 
  
 Check the following [article](http://kb.tableau.com/articles/howto/line-graph-with-line-for-total-sum-of-other-lines) on how to do that. Adapted to the DC crime map, it is done as follows.
@@ -67,6 +69,7 @@ Check the following [article](http://kb.tableau.com/articles/howto/line-graph-wi
 * Drag Offense to Color
 * Adjust the labels as needed, i.e., you can use a string for the Total line rather than an attribute as in the case of the  lines showing specific "Offenses". 
 
+# Layout and Visuals
 
 ## Dashboard and layouts
 [Tableau tutorial](https://www.tableau.com/learn/tutorials/on-demand/dashboard-layouts-and-formatting)
@@ -74,6 +77,13 @@ Check the following [article](http://kb.tableau.com/articles/howto/line-graph-wi
 Floating layout vs. tiles layout
 
 Size: Fixed size vs. automatic.
+
+## Background maps
+Use background maps from Mapbox by creating a free account. Links to maps can be found under **Styles**:
+
+![Mapbox](https://github.com/gmuggs/teaching/blob/master/files/images/Tableau_mapbox.png) 
+
+# Data Manipulation
 
 ## Spatial data and joins
 Spatial data is a recent feature **introduced in Tableau 10.2**.
@@ -114,8 +124,8 @@ The result is one big dataset…
 * Drag "Number of Records" onto color
 * Add min/max label to map
 
-## Background maps
-Mapbox 
+# Resources
 
-- Resources
-* census data for tableau - https://tableaumapping.bi/category/usa/
+* [Spatial datasets for Tableau incl. Census data](https://tableaumapping.bi/category/usa/)
+* [Waterfall charts and other things](https://www.tutorialspoint.com/tableau/tableau_waterfall_charts.htm)
+* [Parameters](http://onlinehelp.tableau.com/current/pro/desktop/en-us/parameters.html)
