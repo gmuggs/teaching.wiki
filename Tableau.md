@@ -1,10 +1,10 @@
-# Table of Contents  
-[Cole Related](#cole-nussbaumer-knaflic-related)  
-[Layouts and Visuals](#layout-and-visuals)
-[Data Manipulation](#data-manipulation)
-[Resource Links](#resources)
-
 Collection of hopefully interesting topics around [Tableau](http://www.tableau.com).
+
+#### Table of Contents  
+[Cole Related](#cole-nussbaumer-knaflic-related)  
+[Layouts and Visuals](#layout-and-visuals)  
+[Data Manipulation](#data-manipulation)  
+[Resource Links](#resources)  
 
 # Cole Nussbaumer-Knaflic related
 
