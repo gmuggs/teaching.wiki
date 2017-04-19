@@ -24,4 +24,8 @@ This is the link that you will in pageflow as follows IFRAME URL:
 
 [[https://github.com/gmuggs/teaching/raw/master/files/images/Pageflow_iframes.png]]
 
-A sample project using Tableau iframes can be found here http://reports.apps.eigenmaps.com/dieter-test
+## Example pages
+
+- A sample project using Tableau iframes can be found here http://reports.apps.eigenmaps.com/dieter-test
+- A nice project discusses [big data and digital disobedience](http://pageflow.ericmülling.de/research#8593)
+
