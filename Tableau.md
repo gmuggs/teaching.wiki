@@ -79,9 +79,12 @@ Check the following [article](http://kb.tableau.com/articles/howto/line-graph-wi
 ## Dashboard and layouts
 [Tableau tutorial](https://www.tableau.com/learn/tutorials/on-demand/dashboard-layouts-and-formatting)
 
-Floating layout vs. tiles layout
+The two main aspects are
 
-Size: Fixed size vs. automatic.
+- Floating layout vs. tiles layout
+- Size: Fixed size vs. automatic
+
+Additional information can be found in a [Tableau Knowledgebase Article](http://onlinehelp.tableau.com/current/pro/desktop/en-us/dashboards_organize_floatingandtiled.html) on Dashboard layouting. 
 
 ## Background maps
 Use background maps from Mapbox by creating a free account. Links to maps can be found under **Styles**:
@@ -136,7 +139,7 @@ The result is one big dataset…
 When you want to show multiple measures in a view, you can use the Measure Values and the Measure Names fields. Two onlinehelp pages discuss [Measure Names](http://onlinehelp.tableau.com/current/pro/desktop/en-us/datafields_fieldproperties_measurenames.html) and [Measure Values and Measure Names](http://onlinehelp.tableau.com/current/pro/desktop/en-us/datafields_understanddatawindow_meavalues.html). Use those pages as an introduction to the following [tutorial](https://www.tableau.com/learn/tutorials/on-demand/measure-names-and-measure-values) - [Download exercise workbook](https://www.tableau.com/sites/default/files/measure_names_and_measure_values.twbx).
 
 Measure Values and Measure Names are at the heart of **a visualization on segregation and diversity in US cities**. The original article and data is [discussed on Nate Silvers 538 blog](https://fivethirtyeight.com/features/the-most-diverse-cities-are-often-the-most-segregated/). 
-Andy Cotgreave discusses the visualization in his [blog entry](http://gravyanecdote.com/blog/makeovermonday/makeovermonday-urban-diversity/) - [Download the workbook](https://github.com/gmuggs/teaching/blob/master/files/data/urban%20diversity_v2.twbx)
+Andy Cotgreave discusses the visualization in his [blog entry](http://gravyanecdote.com/blog/makeovermonday/makeovermonday-urban-diversity/) -> [Download the (modified) workbook](https://github.com/gmuggs/teaching/blob/master/files/data/urban%20diversity_v2.twbx)
 
 ![Segregation](http://gravyanecdote.com/wp-content/uploads/2016/04/How-do-you-define-diversity-tall-1.png)
 
