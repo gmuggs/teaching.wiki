@@ -282,7 +282,7 @@ Using this new column you can geocode it now following the approach as outlined 
 Specify a new column name such as "geocodingResponse", and set the throttle delay to around ''100 milliseconds'' (faster and works with our service).
 
 <pre>
-'http://photon.apps.eigenmaps.com/api?limit=1&q=' + escape(value, 'url')
+'http://http://photon.komoot.io/api?limit=1&q=' + escape(value, 'url')
 </pre>
 
 To extract the coordinates and populate a new column use the following javascript statement with '''Edit column -> Add column by fetching URLs'''. In the screenshot below, the new column is named coords_photon. 
