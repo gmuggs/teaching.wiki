@@ -251,7 +251,7 @@ Now the fun begins and we want to do '''Edit column -> Add column by fetching UR
 
 Enter in the expression below, and you should see a list of URLs with the names of the universities at the end of the URLs.  Specify a new column name such as "geocodingResponse", and set the throttle delay to around 500 milliseconds.
 <pre>
-"http://maps.google.com/maps/api/geocode/json?sensor=false&address=" + escape(value, "url")
+"http://maps.google.com/maps/api/geocode/json?sensor=false&address=" + escape(value, "url") + "&key=YOUR_API_KEY"
 </pre>
 
 [[https://github.com/gmuggs/teaching/raw/master/files/images/GoogleRefine_FetchURLsExpression.png]]
@@ -268,7 +268,7 @@ Now you have a single column with coordinates.  You can split this into columns 
 
 ===Alternative Geocoding Service===
 
-We set up our own geocoding service at http://photon.apps.eigenmaps.com. This service does not have any limits. 
+We set up our own geocoding service at http://photon.komoot.io. This service does not have any limits. 
 
 To improve the result quality of this alternative geocoder, add the country information to the university name. For example, "Lund University" becomes "Lund University, Sweden". To do this, create a new column '''Edit column -> Add column based on this column''', name it name+country and use the following expression
 
@@ -282,7 +282,7 @@ Using this new column you can geocode it now following the approach as outlined 
 Specify a new column name such as "geocodingResponse", and set the throttle delay to around ''100 milliseconds'' (faster and works with our service).
 
 <pre>
-'http://http://photon.komoot.io/api?limit=1&q=' + escape(value, 'url')
+'http://photon.komoot.io/api?limit=1&q=' + escape(value, 'url')
 </pre>
 
 To extract the coordinates and populate a new column use the following javascript statement with '''Edit column -> Add column by fetching URLs'''. In the screenshot below, the new column is named coords_photon. 
@@ -301,7 +301,7 @@ Translates a coordinate to a toponym. In the Migrantfiles dataset all incidents 
 Create a new column country_json using '''Edit column -> Add column by fetching URLs'''. You can either for example use the latitude as a basis. 
 
 <pre>
-'http://photon.apps.eigenmaps.com/reverse?lat=' + escape(cells['latitude'].value, 'url') + '&lon=' + escape(cells['longitude'].value, 'url')
+'http://photon.komoot.io/reverse?lat=' + escape(cells['latitude'].value, 'url') + '&lon=' + escape(cells['longitude'].value, 'url')
 </pre>
 
 The result is stored in country_json and looks like the following. 
