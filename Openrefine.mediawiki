@@ -11,7 +11,7 @@ The following tutorial addresses some more advanced Openrefine topics and should
 
 =Overview=
 
-The original tutorial the following is based on can be found at http://is.gd/refine
+The original tutorial this one is based on could be found at http://is.gd/refine ([https://web.archive.org/web/20180216045357/http://enipedia.tudelft.nl/wiki/Google_Refine_Tutorial])
 
 This is a tutorial on using OpenRefine (formerly Google Refine), and has been developed to teach students in a statistics class how this tool can be used to clean up data.
 
